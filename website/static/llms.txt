@@ -1,0 +1,29 @@
+# React Native ActionCable
+
+> Use Rails ActionCable channels from React Native over WebSocket, with AppState-driven reconnects and no window or document polyfills.
+
+`@kesha-antonov/react-native-action-cable` is pure JavaScript (no native module) and works on the New Architecture. It manages the connection and reconnects when it drops or the app returns from the background, supports custom auth headers, reuses one connection across hot reloads, and delivers a broadcast with an `action` as its own event (`channel.on('typing')`). The unscoped `react-native-action-cable` package is an alias that re-exports it.
+
+Install:
+
+```bash
+yarn add @kesha-antonov/react-native-action-cable
+```
+
+## Docs
+
+- [Introduction](https://kesha-antonov.com/react-native-action-cable): what the library does and its features
+- [Installation](https://kesha-antonov.com/react-native-action-cable/installation): Yarn or npm, and the unscoped alias package
+- [Quick start](https://kesha-antonov.com/react-native-action-cable/quick-start): create a consumer, subscribe, perform, unsubscribe
+- [API reference](https://kesha-antonov.com/react-native-action-cable/api): createConsumer, getOrCreateConsumer, Cable and Channel
+- [Advanced usage](https://kesha-antonov.com/react-native-action-cable/advanced): auth headers, connection reuse, errors, a React hook, custom events
+- [Testing](https://kesha-antonov.com/react-native-action-cable/testing): mocking the library in Jest
+
+## Optional
+
+- [Examples](https://kesha-antonov.com/react-native-action-cable/examples): a chat app with a Rails backend, Apollo GraphQL subscriptions
+- [Contributing and credits](https://kesha-antonov.com/react-native-action-cable/contributing)
+- [npm package](https://www.npmjs.com/package/@kesha-antonov/react-native-action-cable)
+- [GitHub repository](https://github.com/kesha-antonov/react-native-action-cable)
+- [Changelog](https://github.com/kesha-antonov/react-native-action-cable/blob/master/CHANGELOG.md)
+- [Author: Kesha Antonov](https://kesha-antonov.com)
