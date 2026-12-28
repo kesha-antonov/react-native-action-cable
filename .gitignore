@@ -13,3 +13,6 @@ coverage
 examples/**/ios/
 examples/**/android/
 examples/**/.expo/
+
+# Written and removed by scripts/check-doc-samples.mjs
+examples/doc-samples/

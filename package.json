@@ -1,7 +1,7 @@
 {
   "name": "@kesha-antonov/react-native-action-cable",
   "version": "3.1.0",
-  "description": "Use Rails ActionCable channels with React Native for real-time WebSocket communication.",
+  "description": "Rails ActionCable client for React Native and Expo: WebSocket channels with auth headers and automatic reconnects.",
   "main": "index.ts",
   "types": "index.ts",
   "scripts": {
@@ -9,6 +9,7 @@
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
     "typecheck": "tsc --noEmit -p tsconfig.test.json",
+    "typecheck:docs": "node scripts/check-doc-samples.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "bump": "npm version patch",
@@ -27,6 +28,7 @@
     "actioncable-client",
     "rails",
     "ruby-on-rails",
+    "react-native-websocket",
     "websocket",
     "websockets",
     "realtime",

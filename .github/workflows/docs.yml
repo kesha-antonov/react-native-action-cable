@@ -5,11 +5,13 @@ on:
     branches: [master]
     paths:
       - README.md
+      - docs/**
       - website/**
       - .github/workflows/docs.yml
   pull_request:
     paths:
       - README.md
+      - docs/**
       - website/**
       - .github/workflows/docs.yml
   workflow_dispatch:
@@ -34,7 +36,7 @@ jobs:
           node-version: 20
 
       # website/ is a separate Yarn project, so it installs on its own. The
-      # pages themselves are generated from README.md by
+      # pages themselves are generated from README.md and docs/guides by
       # website/scripts/sync-docs.mjs, which `yarn build` runs first.
       - name: Install dependencies
         run: corepack enable && yarn install --immutable

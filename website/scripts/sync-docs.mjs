@@ -1,6 +1,6 @@
 // Generates the Docusaurus docs from the markdown that already lives in the
-// repository root, so README.md stays the single
-// source of truth and the site can never drift away from them.
+// repository, so README.md and docs/guides stay the source of truth and the
+// site can never drift away from them.
 //
 // Run via `yarn sync` (also runs automatically before `start` and `build`).
 
@@ -13,6 +13,7 @@ const ROOT = join(HERE, '..', '..')
 const OUT = join(HERE, '..', 'docs')
 
 const REPO = 'https://github.com/kesha-antonov/react-native-action-cable'
+const SITE = 'https://kesha-antonov.com/react-native-action-cable'
 const BRANCH = 'master'
 
 /**
@@ -34,16 +35,17 @@ const PAGES = [
     title: "React Native ActionCable",
     sidebarLabel: "Introduction",
     description:
-      "Use Rails ActionCable channels from React Native over WebSocket, with AppState-driven reconnects and no window or document polyfills.",
+      "Rails ActionCable client for React Native and Expo: WebSocket channels, auth headers, reconnects driven by AppState and no window or document polyfills.",
     keywords: ["rails actioncable react native", "react native websocket rails"],
     sections: ["✨ Features"],
-    headTitle: "Rails ActionCable for React Native - WebSocket Channels",
+    headTitle: "React Native ActionCable: Rails WebSocket Channels Client",
     lead: true,
     install: "📦 Installation",
   },
   {
     id: "installation",
     title: "Installation",
+    headTitle: "Install ActionCable for React Native and Expo",
     sidebarLabel: "Installation",
     description:
       "Install @kesha-antonov/react-native-action-cable with Yarn or npm. The unscoped react-native-action-cable package is an alias that re-exports it in full.",
@@ -54,6 +56,7 @@ const PAGES = [
   {
     id: "quick-start",
     title: "Quick start",
+    headTitle: "Quick Start: Rails ActionCable Channel in React Native",
     sidebarLabel: "Quick start",
     description:
       "Connect React Native to Rails ActionCable in four steps: create a consumer, subscribe to a channel, send messages with perform and unsubscribe on cleanup.",
@@ -61,8 +64,19 @@ const PAGES = [
     sections: ["🚀 Quick Start"],
   },
   {
+    id: "auth-and-reconnect",
+    title: "Auth token and reconnects",
+    headTitle: "Rails ActionCable in React Native: Auth Token, Reconnects",
+    sidebarLabel: "Guide: auth and reconnects",
+    description:
+      "Rails ActionCable in React Native with an auth token: check it in Rails, refresh it when it expires, reconnect and load the messages missed offline.",
+    keywords: ["rails actioncable react native", "actioncable auth token", "actioncable reconnect"],
+    file: "docs/guides/auth-and-reconnect.md",
+  },
+  {
     id: "api",
     title: "API reference",
+    headTitle: "React Native ActionCable API: Consumer, Cable, Channel",
     sidebarLabel: "API reference",
     description:
       "API reference for React Native ActionCable: createConsumer and getOrCreateConsumer, consumer and Cable methods, Channel events, perform and unsubscribe.",
@@ -72,6 +86,7 @@ const PAGES = [
   {
     id: "advanced",
     title: "Advanced usage",
+    headTitle: "ActionCable in React Native: Headers, Errors, React Hook",
     sidebarLabel: "Advanced usage",
     description:
       "Authentication headers, reusing one connection across hot reloads, error handling, a React hook, Rails style channel mixins and custom action events.",
@@ -81,6 +96,7 @@ const PAGES = [
   {
     id: "testing",
     title: "Testing",
+    headTitle: "Test and Mock ActionCable in React Native with Jest",
     sidebarLabel: "Testing",
     description:
       "Mock @kesha-antonov/react-native-action-cable in Jest to test components without a live Rails server, and run the library's own Jest suite and type check.",
@@ -90,6 +106,7 @@ const PAGES = [
   {
     id: "examples",
     title: "Examples",
+    headTitle: "React Native ActionCable Examples: Rails Chat, GraphQL",
     sidebarLabel: "Examples",
     description:
       "Example projects for React Native ActionCable: a complete chat app with a Rails backend, Apollo GraphQL subscriptions, and Jest mocks and testing patterns.",
@@ -226,7 +243,12 @@ function linkTo (k, pageId) {
 function rewriteLinks (markdown, pageId) {
   const fileRoutes = []
 
-  let out = markdown
+  // Full URLs of this site become links between the pages, so the build checks
+  // that the page and the heading exist.
+  let out = markdown.replace(
+    new RegExp(`\\]\\(${SITE}/?([a-z0-9-]*)(?:#([^)]*))?\\)`, 'g'),
+    (_match, id, hash) => `](./${id || 'intro'}.md${hash ? `#${key(hash)}` : ''})`,
+  )
 
   for (const [pattern, target] of fileRoutes) {
     out = out.replace(pattern, (_match, hash) => {
@@ -403,4 +425,4 @@ PAGES.forEach((page, index) => {
   writeFileSync(join(OUT, `${page.id}.md`), `${frontmatter(page, index)}\n${note}\n${body.trim()}\n`)
 })
 
-console.log(`Generated ${PAGES.length} pages into website/docs from README.md`)
+console.log(`Generated ${PAGES.length} pages into website/docs from README.md and docs/guides`)

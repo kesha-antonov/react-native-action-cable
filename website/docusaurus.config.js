@@ -2,6 +2,7 @@
 import { themes as prismThemes } from 'prism-react-renderer'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import seo from './plugins/seo.js'
 
 const REPO = 'https://github.com/kesha-antonov/react-native-action-cable'
 const NPM = 'https://www.npmjs.com/package/@kesha-antonov/react-native-action-cable'
@@ -30,7 +31,7 @@ const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareSourceCode',
   name: 'React Native ActionCable',
-  description: 'Use Rails ActionCable channels with React Native for real-time WebSocket communication.',
+  description: 'Rails ActionCable client for React Native and Expo: WebSocket channels with auth headers and automatic reconnects.',
   codeRepository: REPO,
   programmingLanguage: 'TypeScript',
   runtimePlatform: 'React Native',
@@ -51,7 +52,7 @@ const sitemapWithDates = {
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'React Native ActionCable',
-  tagline: 'Rails ActionCable channels over WebSocket in React Native, with no document polyfills',
+  tagline: 'Rails ActionCable client for React Native and Expo, with auth headers and automatic reconnects',
 
   favicon: 'https://kesha-antonov.com/favicon.ico',
   headTags: [
@@ -64,11 +65,12 @@ const config = {
   organizationName: 'kesha-antonov',
   projectName: 'react-native-action-cable',
   trailingSlash: false,
-  plugins: ['./plugins/slashless-root.js'],
+  plugins: ['./plugins/slashless-root.js', './plugins/seo.js'],
 
   onBrokenLinks: 'throw',
 
   markdown: {
+    parseFrontMatter: seo.parseFrontMatter,
     // The pages are generated from README.md, which contains raw HTML that
     // MDX would reject, so they stay CommonMark.
     format: 'detect',
@@ -85,8 +87,9 @@ const config = {
         docs: {
           routeBasePath: '/',
           sidebarPath: './sidebars.js',
-          // Every page is generated from README.md, so that is the file to edit.
-          editUrl: () => `${REPO}/edit/master/README.md`,
+          // Pages are generated from README.md, the guides from docs/guides
+          editUrl: ({ docPath }) =>
+            `${REPO}/edit/master/${docPath === 'auth-and-reconnect.md' ? `docs/guides/${docPath}` : 'README.md'}`,
         },
         blog: false,
         sitemap: sitemapWithDates,
@@ -116,6 +119,7 @@ const config = {
             items: [
               { label: 'Installation', to: '/installation' },
               { label: 'Quick start', to: '/quick-start' },
+              { label: 'Auth and reconnects', to: '/auth-and-reconnect' },
               { label: 'API reference', to: '/api' },
               { label: 'Advanced usage', to: '/advanced' },
             ],

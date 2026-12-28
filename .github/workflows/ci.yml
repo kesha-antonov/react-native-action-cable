@@ -30,6 +30,8 @@ jobs:
 
       - run: yarn typecheck
 
+      - run: yarn typecheck:docs
+
   test:
     name: Test on Node ${{ matrix.node }}
     runs-on: ubuntu-latest

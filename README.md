@@ -15,13 +15,14 @@
 <h1 align="center">React Native ActionCable</h1>
 
 <p align="center">
-  Use Rails ActionCable channels with React Native for real-time WebSocket communication.
+  Rails ActionCable client for React Native and Expo: WebSocket channels with auth headers and automatic reconnects.
 </p>
 
 <p align="center">
   <strong><a href="https://kesha-antonov.com/react-native-action-cable">📖 Documentation</a></strong> &nbsp;·&nbsp;
   <a href="https://kesha-antonov.com/react-native-action-cable/installation">Installation</a> &nbsp;·&nbsp;
   <a href="https://kesha-antonov.com/react-native-action-cable/quick-start">Quick start</a> &nbsp;·&nbsp;
+  <a href="https://kesha-antonov.com/react-native-action-cable/auth-and-reconnect">Auth and reconnects</a> &nbsp;·&nbsp;
   <a href="https://kesha-antonov.com/react-native-action-cable/api">API reference</a> &nbsp;·&nbsp;
   <a href="https://kesha-antonov.com/react-native-action-cable/advanced">Advanced usage</a>
 </p>
@@ -166,7 +167,7 @@ channel.unsubscribe()
 |--------|-------------|
 | `createConsumer(url, headers?)` | Create a new consumer and connect |
 | `getOrCreateConsumer(url, headers?)` | Reuse existing consumer or create new one |
-| `disconnectConsumer(url)` | Disconnect and remove consumer from cache |
+| `disconnectConsumer(url, headers?)` | Disconnect and remove consumer from cache. Takes the same arguments as `getOrCreateConsumer` |
 | `startDebugging()` | Enable debug logging |
 | `stopDebugging()` | Disable debug logging |
 
@@ -177,6 +178,7 @@ channel.unsubscribe()
 | `subscriptions.create(params)` | Create a channel subscription |
 | `connection.isOpen()` | Check if connected |
 | `connection.isActive()` | Check if connected or connecting |
+| `connect()` | Connect again after `disconnect()` or after the server refused the token |
 | `disconnect()` | Disconnect from server |
 
 ### Cable
@@ -216,6 +218,8 @@ const actionCable = ActionCable.createConsumer('ws://localhost:3000/cable', () =
   'Authorization': `Bearer ${getAuthToken()}`
 }))
 ```
+
+The Rails side, expired tokens and messages missed while offline: [Auth token and reconnects](https://kesha-antonov.com/react-native-action-cable/auth-and-reconnect).
 
 </details>
 
