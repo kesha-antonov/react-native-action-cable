@@ -11,13 +11,14 @@
 <h1 align="center">React Native ActionCable</h1>
 
 <p align="center">
-  Use Rails ActionCable channels with React Native for real-time WebSocket communication.
+  Rails ActionCable client for React Native and Expo: WebSocket channels with auth headers and automatic reconnects.
 </p>
 
 <p align="center">
   <strong><a href="https://kesha-antonov.com/react-native-action-cable">📖 Documentation</a></strong> &nbsp;·&nbsp;
   <a href="https://kesha-antonov.com/react-native-action-cable/installation">Installation</a> &nbsp;·&nbsp;
   <a href="https://kesha-antonov.com/react-native-action-cable/quick-start">Quick start</a> &nbsp;·&nbsp;
+  <a href="https://kesha-antonov.com/react-native-action-cable/auth-and-reconnect">Auth and reconnects</a> &nbsp;·&nbsp;
   <a href="https://kesha-antonov.com/react-native-action-cable/api">API reference</a> &nbsp;·&nbsp;
   <a href="https://kesha-antonov.com/react-native-action-cable/advanced">Advanced usage</a>
 </p>
